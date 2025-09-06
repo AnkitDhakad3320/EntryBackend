@@ -10,7 +10,11 @@ const app = express();
 dotenv.config();
 app.use(bodyParser.json({ extended: true }));
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(cors());
+app.use(cors({
+    origin: "https://entryfrontend.onrender.com", 
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  }));
 app.use("/", Routes);
 
 const Port = process.env.PORT || 8000;
